@@ -1,0 +1,204 @@
+:root {
+    /* Variables del CSS 1 */
+    --azul-celeste: #87CEEB;
+    --amarillo-sol: #FFD700;
+    --rojo-vino: #67001a;
+    --naranja-atardecer: #ff4500;
+    /* Variable necesaria del CSS 2 para las nubes */
+    --blanco-nube: rgba(255, 255, 255, 0.8);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+    background-color: #000;
+}
+
+.landscape {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+/* --- CIELO DINÁMICO (CSS 1) --- */
+.sky {
+    flex: 7;
+    position: relative;
+    background: var(--azul-celeste);
+    animation: skyAnimation 15s infinite alternate ease-in-out;
+    overflow: hidden;
+}
+
+/* EL SOL (CSS 1) */
+.sun {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #fff 20%, var(--amarillo-sol) 60%);
+    border-radius: 50%;
+    box-shadow: 0 0 60px var(--amarillo-sol), 0 0 120px var(--naranja-atardecer);
+    z-index: 2;
+    animation: sunPath 15s infinite alternate ease-in-out;
+}
+
+/* --- NUBES ESPONJOSAS (CSS 2) --- */
+.cloud {
+    position: absolute;
+    background: var(--blanco-nube);
+    border-radius: 50%;
+    filter: blur(15px);
+    z-index: 1;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.cloud-1 {
+    width: 200px; height: 60px; top: 15%; left: -10%;
+    box-shadow: 40px 10px 30px var(--blanco-nube), -30px -10px 40px var(--blanco-nube);
+    animation: cloudMove 25s infinite linear;
+}
+
+.cloud-2 {
+    width: 280px; height: 80px; top: 25%; right: -20%;
+    box-shadow: 60px 20px 40px var(--blanco-nube), -40px 10px 30px var(--blanco-nube);
+    animation: cloudMove 35s infinite linear reverse;
+    opacity: 0.6;
+}
+
+.cloud-3 {
+    width: 150px; height: 50px; top: 5%; left: 30%;
+    filter: blur(20px);
+    animation: cloudMove 45s infinite linear;
+    opacity: 0.4;
+}
+
+/* --- MONTAÑAS DETALLADAS (CSS 2) --- */
+.mountains {
+    position: absolute;
+    bottom: 30%; 
+    width: 100%;
+    height: 25vh; 
+    background: linear-gradient(to bottom, #000 0%, #050505 100%);
+    z-index: 4;
+    /* Perfil más accidentado del CSS 2 */
+    clip-path: polygon(0% 100%, 0% 60%, 10% 20%, 25% 50%, 40% 5%, 55% 40%, 72% 15%, 85% 55%, 100% 30%, 100% 100%);
+    filter: drop-shadow(0 -10px 20px rgba(0,0,0,0.5));
+}
+
+/* --- MAR (CSS 1) --- */
+.ocean {
+    flex: 3;
+    position: relative;
+    background: #001524;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.sun-reflection {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--amarillo-sol) 0%, transparent 80%);
+    filter: blur(15px) contrast(2);
+    opacity: 0.6;
+    animation: reflectionSync 15s infinite alternate ease-in-out;
+}
+
+.waves-texture {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.05) 3px);
+    animation: waveMovement 2s infinite linear;
+}
+
+/* --- INTERFAZ --- */
+.interface {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    color: white;
+}
+
+h1 {
+    font-size: 3rem;
+    letter-spacing: 12px;
+    margin-bottom: 40px;
+    text-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+/* --- BOTÓN MEJORADO (CSS 2) --- */
+/* --- BOTÓN ENTER GATE PERSONALIZADO --- */
+.enter-gate-btn {
+    padding: 22px 60px;
+    font-size: 1.2rem;
+    
+    /* CAMBIA ESTOS COLORES A TU GUSTO */
+    color: #FFFFFF;                 /* Color del texto */
+    background: rgba(135, 206, 235, 0.3); /* Fondo azul celeste con transparencia */
+    border: 2px solid #87CEEB;      /* Borde azul celeste sólido */
+    
+    text-decoration: none;
+    letter-spacing: 5px;
+    backdrop-filter: blur(10px);    /* Efecto de cristal empañado */
+    transition: all 0.5s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    cursor: pointer;
+    display: inline-block;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+.enter-gate-btn:hover {
+    color: #67001a;                 /* El texto cambia a tu rojo vino */
+    background: #FFD700;            /* El fondo cambia a amarillo sol */
+    border-color: #FFD700;          /* El borde cambia a amarillo sol */
+    box-shadow: 0 0 30px #FFD700;   /* Brillo amarillo alrededor */
+    transform: translateY(-5px);    /* Sube un poquito */
+    letter-spacing: 8px;            /* Las letras se separan más */
+}
+
+/* --- ANIMACIONES --- */
+
+@keyframes sunPath {
+    0% { top: 10%; transform: translateX(-50%) scale(1); }
+    100% { top: 85%; transform: translateX(-50%) scale(1.2); }
+}
+
+@keyframes skyAnimation {
+    0% { background-color: var(--azul-celeste); }
+    50% { background-color: #ff8c00; }
+    100% { background-color: var(--rojo-vino); }
+}
+
+@keyframes reflectionSync {
+    0% { opacity: 0.2; width: 80px; }
+    100% { opacity: 0.8; width: 220px; }
+}
+
+@keyframes cloudMove {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(calc(100vw + 200px)); }
+}
+
+@keyframes waveMovement {
+    from { background-position: 0 0; }
+    to { background-position: 0 20px; }
+}
